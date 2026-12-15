@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile tracking total XP, daily streak, and completed challenge IDs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total experience points earned."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive practice days."
+        },
+        "completedChallengeIds": {
+          "type": "array",
+          "description": "Bounded list of completed coding challenge IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must write FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must write FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "xp",
+        "streakDays",
+        "completedChallengeIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChallengeProgress": {
+      "title": "ChallengeProgress",
+      "description": "Saved user code, attempt count, and completion status for a Python coding challenge.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID."
+        },
+        "challengeId": {
+          "type": "string",
+          "description": "Identifier of the coding challenge."
+        },
+        "code": {
+          "type": "string",
+          "description": "User's latest Python solution code."
+        },
+        "passed": {
+          "type": "boolean",
+          "description": "Whether all test cases passed."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Number of execution/submission attempts."
+        },
+        "xpEarned": {
+          "type": "integer",
+          "description": "XP awarded for completing this challenge."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must write FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must write FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "challengeId",
+        "code",
+        "passed",
+        "attempts",
+        "xpEarned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Saved best score and attempt history for a Python topic quiz.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID."
+        },
+        "topicId": {
+          "type": "string",
+          "description": "Identifier of the Python topic."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Best percentage score (0-100)."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Number of questions in the topic quiz."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Highest number of correct answers achieved."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Total quiz attempts for this topic."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must write FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must write FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "topicId",
+        "bestScore",
+        "totalQuestions",
+        "correctCount",
+        "attempts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlaygroundSnippet": {
+      "title": "PlaygroundSnippet",
+      "description": "Custom Python snippet saved by the user from the real-time Playground.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Snippet title."
+        },
+        "code": {
+          "type": "string",
+          "description": "Python source code."
+        },
+        "lastOutput": {
+          "type": "string",
+          "description": "Last captured execution output."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must write FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must write FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "code",
+        "lastOutput",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Learner profile and aggregate progress."
+    },
+    "/users/{userId}/challenge_progress/{challengeId}": {
+      "schema": {
+        "$ref": "#/entities/ChallengeProgress"
+      },
+      "description": "Per-challenge saved code and completion state."
+    },
+    "/users/{userId}/quiz_results/{topicId}": {
+      "schema": {
+        "$ref": "#/entities/QuizResult"
+      },
+      "description": "Per-topic quiz best score and attempts."
+    },
+    "/users/{userId}/snippets/{snippetId}": {
+      "schema": {
+        "$ref": "#/entities/PlaygroundSnippet"
+      },
+      "description": "User-saved Python playground code snippets."
+    }
+  }
+}

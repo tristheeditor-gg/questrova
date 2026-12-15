@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Questrova</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_course">Course</string>
+    <string name="nav_challenges">Practice</string>
+    <string name="nav_quizzes">Quiz</string>
+    <string name="nav_playground">Code</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="run_code">Run</string>
+    <string name="run_tests">Check Solution</string>
+    <string name="live_run">Live Run</string>
+    <string name="reset_code">Reset</string>
+    <string name="save_snippet">Save</string>
+    <string name="hint_label">Hint</string>
+</resources>
