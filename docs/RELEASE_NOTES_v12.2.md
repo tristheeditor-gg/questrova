@@ -24,7 +24,14 @@ across 175 extracted dependency coordinates.
 
 ## Validation
 
-256 selected JVM regression tests passed.
+256 selected JVM regression tests passed,
+including verification in an independent
+source clone without Firebase configuration.
+
+Clean-source debug APK assembly succeeded.
+Application ID: com.questrova.academy.
+The staged credential scan returned zero
+matches across 145 files.
 Independent Firebase authentication, cloud
 snippet saving and local progress persistence
 were manually validated.
